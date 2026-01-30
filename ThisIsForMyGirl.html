@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Azura</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --main-font: 'Dancing Script', cursive;
+            --text-font: 'Quicksand', sans-serif;
+            --bg-color: #ffffff;
+            --pink-light: #fff0f3;
+            --pink-border: #ffccd5;
+            --pink-deep: #ff8fa3;
+            --text-color: #594a4e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--text-font);
+            background-color: var(--bg-color);
+            background-image: 
+                linear-gradient(#f0f0f0 1px, transparent 1px),
+                linear-gradient(90deg, #f0f0f0 1px, transparent 1px);
+            background-size: 40px 40px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            color: var(--text-color);
+        }
+
+        .heart-float {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            animation: floatUp 12s infinite ease-in-out;
+            opacity: 0.6;
+            z-index: 1;
+        }
+
+        .heart-float svg {
+            width: 100%;
+            height: 100%;
+            fill: var(--pink-deep); 
+            stroke: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) scale(0.5) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100px) scale(1) rotate(45deg); opacity: 0; }
+        }
+
+        .title-box {
+            background: var(--pink-light);
+            padding: 60px 90px;
+            border-radius: 25px;
+            border: 3px dashed var(--pink-border);
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(255, 182, 193, 0.3);
+            animation: bounceIn 1s;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        h1 {
+            color: var(--pink-deep);
+            font-family: var(--main-font);
+            font-size: 60px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        h2 {
+            color: #ff4d6d;
+            font-family: var(--main-font);
+            font-size: 70px;
+        }
+
+        .click-button {
+            position: absolute;
+            bottom: 15%;
+            left: 50%;
+            transform: translateX(-50%); /* Căn giữa nút */
+            background: var(--pink-deep);
+            color: white;
+            padding: 15px 45px;
+            font-size: 22px;
+            font-family: var(--text-font);
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 143, 163, 0.4);
+            transition: all 0.3s;
+            z-index: 20;
+            letter-spacing: 1px;
+        }
+
+        .click-button:hover {
+            transform: translateX(-50%) scale(1.1); /* Giữ căn giữa khi hover */
+            background: #ff758f;
+            box-shadow: 0 8px 20px rgba(255, 143, 163, 0.6);
+        }
+
+        .card-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 0.5s;
+            overflow-y: auto; /* Cho phép cuộn nếu màn hình nhỏ */
+        }
+
+        .card-page.active {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Để nội dung bắt đầu từ trên */
+            padding-top: 50px; /* Khoảng cách từ trên */
+            padding-bottom: 50px;
+            opacity: 1;
+        }
+
+        .container {
+            background: var(--pink-light);
+            border: 4px solid white;
+            outline: 3px dashed var(--pink-border);
+            border-radius: 30px;
+            padding: 40px; /* Giảm padding container chút */
+            max-width: 900px;
+            width: 90%;
+            box-shadow: 0 20px 50px rgba(255, 182, 193, 0.4);
+            position: relative;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease;
+            margin: auto; /* Căn giữa */
+        }
+        
+        .card-page.active .container {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 15px;
+            /* Tăng padding để né ảnh */
+            padding: 80px 60px; 
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.02);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 500px;
+        }
+
+        .message {
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--text-color);
+            text-align: center;
+            z-index: 10; /* Đảm bảo chữ nằm trên ảnh */
+            max-width: 500px; /* Giới hạn chiều rộng chữ để không đụng ảnh 2 bên */
+            width: 100%;
+            position: relative;
+            background: rgba(255, 255, 255, 0.8); /* Nền mờ nhẹ cho chữ dễ đọc nếu đè lên ảnh */
+            padding: 10px;
+            border-radius: 10px;
+        }
+        
+        .message strong {
+            display: block;
+            margin-top: 30px;
+            font-family: var(--main-font);
+            font-size: 38px;
+            color: var(--pink-deep);
+        }
+
+        /* Ảnh Polaroid */
+        .photo-item {
+            position: absolute;
+            width: 160px; /* Giảm kích thước xíu cho cân đối */
+            height: 200px;
+            background: white;
+            padding: 10px 10px 35px 10px;
+            box-shadow: 3px 6px 18px rgba(0,0,0,0.15);
+            transition: transform 0.3s, z-index 0.3s;
+            z-index: 5;
+            border: 1px solid #eee;
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: sepia(10%);
+        }
+
+        .photo-item::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 45px;
+            height: 18px;
+            background: rgba(255, 143, 163, 0.7);
+            z-index: 6;
+        }
+
+        /* Căn chỉnh vị trí ảnh - Đẩy ra xa hơn */
+        .photo-item:nth-child(1) { 
+            top: -30px; 
+            left: -40px; 
+            transform: rotate(-12deg); 
+        }
+        
+        .photo-item:nth-child(2) { 
+            top: -30px; 
+            right: -40px; 
+            transform: rotate(8deg); 
+        }
+        
+        .photo-item:nth-child(3) { 
+            bottom: -30px; 
+            left: -40px; 
+            transform: rotate(6deg); 
+        }
+        
+        .photo-item:nth-child(4) { 
+            bottom: -30px; 
+            right: -40px; 
+            transform: rotate(-10deg); 
+        }
+
+        .photo-item:hover {
+            transform: scale(1.1) rotate(0deg) !important;
+            z-index: 20;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+        }
+
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: white;
+            color: var(--pink-deep);
+            border: 2px solid var(--pink-deep);
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 700;
+            font-family: var(--text-font);
+            transition: all 0.3s;
+            z-index: 50;
+        }
+
+        .back-button:hover {
+            background: var(--pink-deep);
+            color: white;
+        }
+
+        .flowers-button {
+            background: #ea8e8e;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(234, 142, 142, 0.4);
+            font-weight: 700;
+            margin-top: 25px;
+            transition: all 0.3s;
+            font-family: var(--text-font);
+        }
+
+        .flowers-button:hover {
+            background: #d67a7a;
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(234, 142, 142, 0.6);
+        }
+
+        /* Iframe Page */
+        .iframe-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fdf2f2;
+            z-index: 200;
+        }
+
+        .iframe-page.active {
+            display: block;
+        }
+
+        .iframe-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .iframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .iframe-back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 12px 30px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            background: #ea8e8e;
+            color: white;
+            font-size: 18px;
+            box-shadow: 0 5px 15px rgba(234, 142, 142, 0.4);
+            transition: all 0.3s;
+            z-index: 1000;
+            font-family: var(--text-font);
+        }
+
+        .iframe-back-button:hover {
+            background: #d67a7a;
+            transform: translateX(-5px);
+        }
+
+        /* --- SỬA LỖI RESPONSIVE (MOBILE) --- */
+        @media (max-width: 768px) {
+            .title-box { padding: 40px 20px; width: 90%; }
+            h1 { font-size: 40px; }
+            h2 { font-size: 50px; }
+            
+            .container { 
+                padding: 20px 10px; 
+                width: 95%; 
+                margin-top: 10px;
+            }
+
+            .card { 
+                /* Tăng khoảng trống trên dưới cực lớn để ảnh nằm đó không che chữ */
+                padding: 140px 20px 140px 20px; 
+            }
+            
+            .message { 
+                font-size: 15px; 
+                width: 100%; 
+                max-width: 100%;
+                background: none; /* Bỏ nền trên mobile cho thoáng */
+            }
+
+            /* Ảnh nhỏ hơn trên mobile và đẩy sát mép */
+            .photo-item { 
+                width: 90px; 
+                height: 110px; 
+                padding: 5px 5px 25px 5px; 
+            }
+            .photo-item::before { width: 30px; height: 12px; top: -8px; }
+            
+            /* Vị trí ảnh trên mobile: Sát 4 góc của container */
+            .photo-item:nth-child(1) { top: 10px; left: 10px; transform: rotate(-8deg); }
+            .photo-item:nth-child(2) { top: 10px; right: 10px; transform: rotate(8deg); }
+            .photo-item:nth-child(3) { bottom: 10px; left: 10px; transform: rotate(5deg); }
+            .photo-item:nth-child(4) { bottom: 10px; right: 10px; transform: rotate(-5deg); }
+            
+            .flowers-button {
+                padding: 12px 25px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="landingPage">
+        <div class="title-box">
+            <h1>For Azura</h1>
+            <h2>My Love</h2>
+        </div>
+        <button class="click-button" onclick="showCard()">Open Letter 💌</button>
+    </div>
+
+    <div id="cardPage" class="card-page">
+        <div class="container">
+            <button class="back-button" onclick="showLanding()">← Back</button>
+            
+            <div class="card">
+                <div class="photo-item">
+                    <img src="https://i.postimg.cc/XJGWjhjT/wife.jpg" alt="Photo 1">
+                </div>
+                <div class="photo-item">
+                    <img src="https://i.postimg.cc/52V2Px4q/cuti.webp" alt="Photo 2">
+                </div>
+                <div class="photo-item">
+                    <img src="https://i.postimg.cc/ydtV0Kpn/snoopy.webp" alt="Photo 3">
+                </div>
+                <div class="photo-item">
+                    <img src="https://i.postimg.cc/rpTM9g9P/iu.webp" alt="Photo 4">
+                </div>
+                
+                <div class="message">
+                    To the love of my life,<br><br>
+                    Cảm ơn em vì đã đến bên anh, không biết em đã ngủ chưa, có nhớ anh khônggg. Anh nhớ em nhiều lắm.
+                    Ngày nào anh cũng nhớ em hết yay cuối cùng cũng sắp đến thứ 7 ròiiii, đây là bất ngờ anh giành cho
+                    em đó.
+                    Với anh muốn xin lỗi vì chuyện ghen tuông tuần trước, nhưng mà cảm ơn vì em cũng đã nói ra 
+                    nếu không anh overthinking chết mất, anh xin lỗi vì đã ghen vô cớ, có lẽ anh hơi kiểm soát anh 
+                    không thích em thân với thằng nào hết anh cũng mong em hiểu cho anhh.
+                    Khongg biet em đã đỡ đau họng
+                    chưa, có còn mệt không, hôm bữa anh khongg thức chung với em được huhu hôm bữa anh mệt quá sáng dậy
+                    chóng mặt kinh khủng luôn. Trời nay anh được ngồi một mình ròi yayyy, bữa giờ đi làm trại mệt quá
+                    ngày nào cũng về muộn hết xong sáng dậy trễ nữaaa.
+                    Chắc anh viết tới đây thoii ha cũng dài ròi
+                    em đi học vui vẻ nhaa cuối tuần về chơii với anhhhh, iu emmmm💞💞💞<br>
+                    You are my sunshine, my happiness, my everything💞☀️.<br>
+                    <strong>Love You Forever‼️‼️</strong>
+                    <br>
+                    <button class="flowers-button" onclick="showFlowers()">View Flowers 🌻</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="iframePage" class="iframe-page">
+        <button class="iframe-back-button" onclick="hideFlowers()">← Back to Letter</button>
+        <div class="iframe-container">
+            <iframe id="flowersIframe" src=""></iframe>
+        </div>
+    </div>
+
+    <script>
+        const heartSVG = `
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+        `;
+
+        // HTML content cho trang Flowers (Giữ nguyên code hoa của bạn)
+        const flowersHTML = `<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hi Flowers For You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ea8e8e;
+            --bg-color: #fdf2f2;
+            --card-bg: #fff;
+            --msg-bg: #fff5f5;
+            --text-color: #6d5d5d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#ea8e8e 1px, transparent 1px);
+            background-size: 20px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .card-container {
+            background-color: var(--card-bg);
+            width: 800px;
+            height: 600px;
+            border: 4px dashed var(--primary-color);
+            border-radius: 50px;
+            position: relative;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 20px 40px rgba(234, 142, 142, 0.2);
+            overflow: hidden;
+        }
+
+        h1.title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3.8rem;
+            color: var(--primary-color);
+            margin-top: 30px;
+            letter-spacing: 2px;
+            text-shadow: 
+                4px 4px 0px #fff, 
+                6px 6px 0px #d67a7a;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .center-image {
+            margin-top: 30px;
+            width: 280px;
+            height: 280px;
+            z-index: 5;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .center-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 8px solid #fff;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .message-box {
+            position: absolute;
+            background-color: var(--msg-bg);
+            border: 2px solid var(--primary-color);
+            padding: 15px 20px;
+            border-radius: 25px;
+            width: 230px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            color: var(--text-color);
+            box-shadow: 4px 4px 0px rgba(234, 142, 142, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .message-box:hover {
+            transform: scale(1.05);
+            z-index: 20;
+        }
+
+        .message-title {
+            font-weight: 800;
+            color: #d67a7a;
+            margin-bottom: 5px;
+            display: block;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .message-box::after, .message-box::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+        }
+
+        .msg-1 {
+            top: 200px;
+            left: 40px;
+        }
+        .msg-1::after {
+            top: 50%;
+            right: -14px;
+            margin-top: -10px;
+            border-width: 10px 0 10px 15px;
+            border-color: transparent transparent transparent var(--primary-color);
+        }
+
+        .msg-2 {
+            top: 200px;
+            right: 40px;
+        }
+        .msg-2::after {
+            top: 50%;
+            left: -14px;
+            margin-top: -10px;
+            border-width: 10px 15px 10px 0;
+            border-color: transparent var(--primary-color) transparent transparent;
+        }
+
+        .msg-3 {
+            bottom: 80px;
+            left: 80px;
+        }
+        .msg-3::after {
+            top: -14px;
+            right: 40px;
+            border-width: 0 10px 15px 10px;
+            border-color: transparent transparent var(--primary-color) transparent;
+        }
+
+        .msg-4 {
+            bottom: 80px;
+            right: 80px;
+        }
+        .msg-4::after {
+            top: -14px;
+            left: 40px;
+            border-width: 0 10px 15px 10px;
+            border-color: transparent transparent var(--primary-color) transparent;
+        }
+
+        @media (max-width: 850px) {
+            body { padding: 20px; height: auto; display: block;}
+            .card-container {
+                width: 100%;
+                height: auto;
+                padding-bottom: 40px;
+                border-width: 2px;
+            }
+            .center-image {
+                width: 200px;
+                height: 200px;
+                margin-bottom: 20px;
+            }
+            .message-box {
+                position: relative;
+                margin: 15px auto;
+                width: 90%;
+                top: auto !important; left: auto !important; right: auto !important; bottom: auto !important;
+            }
+            .message-box::after { display: none; }
+            h1.title { font-size: 2rem; margin-top: 10px;}
+        }
+    </style>
+</head>
+<body>
+    <div class="card-container">
+        <h1 class="title">Flowers For Azura</h1>
+
+        <div class="center-image">
+            <img src="https://i.pinimg.com/1200x/4b/97/c7/4b97c7ca29344daa4faeea683957499b.jpg" alt="Snoopy and Woodstock">
+        </div>
+
+        <div class="message-box msg-1">
+            <span class="message-title">message1</span>
+            Iu emmmmmmmm
+        </div>
+
+        <div class="message-box msg-2">
+            <span class="message-title">message2</span>
+            Ăn uống đầy đủ nhaaaaa
+        </div>
+
+        <div class="message-box msg-3">
+            <span class="message-title">message3</span>
+            Không được buồn đâuu đóoooo
+        </div>
+
+        <div class="message-box msg-4">
+            <span class="message-title">message4</span>
+            Nhớ chơi với anhh nhiều hơn nữaaa
+        </div>
+    </div>
+</body>
+</html>`;
+
+        function init() {
+            const landing = document.getElementById('landingPage');
+            createFloatingHearts(landing, 25);
+
+            const cardPage = document.getElementById('cardPage');
+            createFloatingHearts(cardPage, 15);
+        }
+
+        function createFloatingHearts(container, count) {
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-float';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.animationDuration = (Math.random() * 5 + 10) + 's'; 
+                
+                const size = Math.random() * 30 + 15;
+                heart.style.width = size + 'px';
+                heart.style.height = size + 'px';
+                
+                const colors = ['#ff8fa3', '#ff4d6d', '#ffb3c1'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                heart.innerHTML = heartSVG;
+                heart.querySelector('svg').style.fill = randomColor;
+                
+                container.appendChild(heart);
+            }
+        }
+
+        function showCard() {
+            document.getElementById('landingPage').style.display = 'none';
+            const cardPage = document.getElementById('cardPage');
+            cardPage.classList.add('active');
+        }
+
+        function showLanding() {
+            document.getElementById('cardPage').classList.remove('active');
+            setTimeout(() => {
+                document.getElementById('landingPage').style.display = 'block';
+            }, 500);
+        }
+
+        function showFlowers() {
+            const iframe = document.getElementById('flowersIframe');
+            const blob = new Blob([flowersHTML], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            iframe.src = url;
+            
+            document.getElementById('cardPage').classList.remove('active');
+            document.getElementById('iframePage').classList.add('active');
+        }
+
+        function hideFlowers() {
+            document.getElementById('iframePage').classList.remove('active');
+            document.getElementById('cardPage').classList.add('active');
+        }
+
+        init();
+    </script>
+</body>
+</html>
